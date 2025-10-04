@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Dominic - VLV Elite Training</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap');
+  
+  :root {
+    --black: #0A0A0A;
+    --yellow: #F5C842;
+    --gold: #FFD700;
+    --white: #FFFFFF;
+    --gray: #B0B0B0;
+    --dark-gray: #1A1A1A;
+    --border: #2A2A2A;
+    --green: #4CAF50;
+    --red: #FF5722;
+    --blue: #4A90E2;
+    --shadow: rgba(0,0,0,0.8);
+    --glow: rgba(245, 200, 66, 0.6);
+    --card-bg: rgba(26, 26, 26, 0.95);
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 30%, rgba(245, 200, 66, 0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(245, 200, 66, 0.04) 0%, transparent 50%),
+      linear-gradient(180deg, var(--black) 0%, #0F0F0F 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.98) 0%, rgba(15, 15, 15, 0.98) 100%);
+    padding: 15px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 2px solid var(--yellow);
+    box-shadow: 0 10px 40px var(--shadow);
+  }
+  
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .logo-wrapper img {
+    height: 40px;
+    width: auto;
+    filter: drop-shadow(0 0 20px var(--yellow)) brightness(1.2);
+  }
+  
+  .athlete-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .athlete-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5em;
+    color: var(--yellow);
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 20px var(--glow);
+  }
+  
+  .athlete-meta {
+    color: var(--gray);
+    font-size: 0.7em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .header-tools {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .tool-btn {
+    background: rgba(245, 200, 66, 0.15);
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2em;
+  }
+  
+  .tool-btn:active {
+    transform: scale(0.95);
+    background: var(--yellow);
+    color: var(--black);
+  }
+  
+  /* Main Container */
+  .main-container {
+    padding-top: 85px;
+    padding-bottom: 80px;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+  }
+  
+  /* Tab Content */
+  .tab-content {
+    display: none;
+    padding: 20px 15px;
+    animation: fadeIn 0.4s ease;
+  }
+  
+  .tab-content.active {
+    display: block;
+  }
+  
+  @keyframes fadeIn {
+    from { 
+      opacity: 0; 
+      transform: translateY(10px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+  
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, rgba(26, 26, 26, 0.98) 0%, rgba(10, 10, 10, 1) 100%);
+    padding: 10px 5px 20px;
+    z-index: 999;
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .nav-container {
+    display: flex;
+    justify-content: space-around;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    flex: 1;
+  }
+  
+  .nav-item.active {
+    background: rgba(245, 200, 66, 0.1);
+  }
+  
+  .nav-icon {
+    font-size: 1.5em;
+    margin-bottom: 4px;
+    transition: all 0.3s ease;
+  }
+  
+  .nav-item.active .nav-icon {
+    color: var(--yellow);
+    text-shadow: 0 0 15px var(--glow);
+  }
+  
+  .nav-label {
+    font-size: 0.7em;
+    color: var(--gray);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .nav-item.active .nav-label {
+    color: var(--yellow);
+  }
+  
+  /* Cards */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+  }
+  
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8em;
+    color: var(--yellow);
+    margin-bottom: 15px;
+    letter-spacing: 1.5px;
+    text-shadow: 0 0 15px var(--glow);
+  }
+  
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .stat-box {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--yellow);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+  }
+  
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2em;
+    color: var(--yellow);
+    text-shadow: 0 0 10px var(--glow);
+  }
+  
+  .stat-label {
+    color: var(--gray);
+    font-size: 0.8em;
+    margin-top: 5px;
+    text-transform: uppercase;
+  }
+  
+  /* Exercise Items */
+  .exercise-item {
+    background: rgba(245, 200, 66, 0.05);
+    border-left: 3px solid var(--yellow);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .exercise-name {
+    color: var(--white);
+    font-weight: 500;
+    flex: 1;
+  }
+  
+  .exercise-details {
+    color: var(--yellow);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1em;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  
+  /* Timer Component */
+  .timer-container {
+    background: linear-gradient(135deg, rgba(245, 200, 66, 0.1) 0%, rgba(245, 200, 66, 0.05) 100%);
+    border: 2px solid var(--yellow);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 20px 0;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(245, 200, 66, 0.2);
+  }
+  
+  .timer-display {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4em;
+    color: var(--yellow);
+    text-shadow: 0 0 30px var(--glow);
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+  }
+  
+  .timer-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .timer-btn {
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2em;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(245, 200, 66, 0.3);
+  }
+  
+  .timer-btn:active {
+    transform: scale(0.95);
+  }
+  
+  .timer-btn.stop {
+    background: var(--red);
+    color: var(--white);
+  }
+  
+  .timer-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+  
+  .preset-btn {
+    background: rgba(245, 200, 66, 0.1);
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .preset-btn:active {
+    background: var(--yellow);
+    color: var(--black);
+  }
+  
+  /* Info Boxes */
+  .info-box {
+    background: linear-gradient(135deg, rgba(245, 200, 66, 0.08) 0%, transparent 100%);
+    border: 1px solid rgba(245, 200, 66, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0;
+  }
+  
+  .info-box h3 {
+    color: var(--yellow);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  
+  .warning-box {
+    background: linear-gradient(135deg, rgba(255, 87, 34, 0.1) 0%, transparent 100%);
+    border: 1px solid var(--red);
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0;
+  }
+  
+  .warning-box h3 {
+    color: var(--red);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3em;
+    margin-bottom: 10px;
+  }
+  
+  .success-box {
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, transparent 100%);
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    padding: 15px;
+    margin: 15px 0;
+  }
+  
+  .success-box h3 {
+    color: var(--green);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3em;
+    margin-bottom: 10px;
+  }
+  
+  /* Lists */
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  
+  li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+  
+  li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--yellow);
+    font-weight: bold;
+  }
+  
+  /* Meal Cards */
+  .meal-card {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .meal-time {
+    color: var(--yellow);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2em;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  
+  .meal-content {
+    color: var(--white);
+    line-height: 1.5;
+    font-size: 0.9em;
+  }
+  
+  /* Day Schedule */
+  .day-schedule {
+    background: rgba(0,0,0,0.4);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+  }
+  
+  .day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .day-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4em;
+    color: var(--yellow);
+    letter-spacing: 1px;
+  }
+  
+  .day-type {
+    background: var(--yellow);
+    color: var(--black);
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.75em;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  
+  /* Progress Tracker */
+  .progress-container {
+    background: rgba(0,0,0,0.5);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .progress-week {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  .progress-day {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8em;
+    position: relative;
+    cursor: pointer;
+  }
+  
+  .progress-day.active {
+    background: var(--yellow);
+    color: var(--black);
+    border-color: var(--yellow);
+    box-shadow: 0 0 20px var(--glow);
+  }
+  
+  .progress-day.completed {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+  
+  .progress-day span {
+    position: absolute;
+    bottom: -20px;
+    font-size: 0.6em;
+    color: var(--gray);
+    white-space: nowrap;
+  }
+  
+  /* Modals */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 2000;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  
+  .modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal-content {
+    background: var(--dark-gray);
+    border: 2px solid var(--yellow);
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(245, 200, 66, 0.3);
+  }
+  
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8em;
+    color: var(--yellow);
+    letter-spacing: 1.5px;
+  }
+  
+  .modal-close {
+    background: transparent;
+    border: none;
+    color: var(--gray);
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  
+  .modal-close:hover {
+    color: var(--yellow);
+  }
+  
+  /* Forms */
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  .form-label {
+    color: var(--yellow);
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+    font-size: 0.8em;
+    letter-spacing: 1px;
+  }
+  
+  .form-input {
+    width: 100%;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+  }
+  
+  .form-input:focus {
+    outline: none;
+    border-color: var(--yellow);
+    box-shadow: 0 0 10px rgba(245, 200, 66, 0.2);
+  }
+  
+  /* Buttons */
+  .btn {
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9em;
+  }
+  
+  .btn:active {
+    transform: scale(0.95);
+  }
+  
+  .btn-secondary {
+    background: transparent;
+    border: 2px solid var(--yellow);
+    color: var(--yellow);
+  }
+  
+  /* Breathing Guide */
+  .breathing-guide {
+    text-align: center;
+    padding: 30px;
+    background: radial-gradient(circle, rgba(245, 200, 66, 0.1) 0%, transparent 70%);
+    border-radius: 20px;
+  }
+  
+  .breath-circle {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    border: 3px solid var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 4s ease-in-out;
+  }
+  
+  .breath-circle.inhale {
+    transform: scale(1.3);
+    box-shadow: 0 0 40px var(--glow);
+  }
+  
+  .breath-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5em;
+    color: var(--yellow);
+    letter-spacing: 2px;
+  }
+  
+  /* Nutrition Tracker */
+  .nutrition-tracker {
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    padding: 15px;
+  }
+  
+  .macro-bar {
+    margin-bottom: 15px;
+  }
+  
+  .macro-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+  }
+  
+  .macro-progress {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  
+  .macro-fill {
+    height: 100%;
+    background: var(--yellow);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+  
+  /* Mobile Optimizations */
+  @media (max-width: 768px) {
+    .header-content {
+      gap: 10px;
+    }
+    
+    .athlete-name {
+      font-size: 1.2em;
+    }
+    
+    .athlete-meta {
+      display: none;
+    }
+    
+    .timer-display {
+      font-size: 3em;
+    }
+    
+    .nav-icon {
+      font-size: 1.3em;
+    }
+    
+    .nav-label {
+      font-size: 0.65em;
+    }
+  }
+  
+  /* Loading State */
+  .loading {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3000;
+  }
+  
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--border);
+    border-top-color: var(--yellow);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  /* Utility Classes */
+  .text-center { text-align: center; }
+  .mb-10 { margin-bottom: 10px; }
+  .mb-20 { margin-bottom: 20px; }
+  .mt-10 { margin-top: 10px; }
+  .mt-20 { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-content">
+    <div class="header-left">
+      <div class="logo-wrapper">
+        <img src="vlvl16x9.png" alt="VLV Logo">
+      </div>
+      <div class="athlete-info">
+        <div class="athlete-name">DOMINIC</div>
+        <div class="athlete-meta">295 LB • OL • IN-SEASON</div>
+      </div>
+    </div>
+    <div class="header-tools">
+      <button class="tool-btn" onclick="openModal('timer')">⏱</button>
+      <button class="tool-btn" onclick="openModal('breathing')">🫁</button>
+    </div>
+  </div>
+</header>
+
+<!-- Main Container -->
+<div class="main-container">
+  
+  <!-- Dashboard Tab -->
+  <div class="tab-content active" id="dashboard">
+    <div class="card">
+      <h2 class="card-title">TODAY'S FOCUS</h2>
+      <div id="todaySchedule"></div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">WEEKLY PROGRESS</h2>
+      <div class="progress-container">
+        <div class="progress-week">
+          <div class="progress-day" id="wed" onclick="showDayDetail('wednesday')">
+            W
+            <span>Game-3</span>
+          </div>
+          <div class="progress-day" id="thu" onclick="showDayDetail('thursday')">
+            T
+            <span>Game-2</span>
+          </div>
+          <div class="progress-day" id="fri" onclick="showDayDetail('friday')">
+            F
+            <span>Game-1</span>
+          </div>
+          <div class="progress-day" id="sat" onclick="showDayDetail('saturday')">
+            S
+            <span>GAME</span>
+          </div>
+          <div class="progress-day" id="sun" onclick="showDayDetail('sunday')">
+            S
+            <span>Recovery</span>
+          </div>
+          <div class="progress-day" id="mon" onclick="showDayDetail('monday')">
+            M
+            <span>Reload</span>
+          </div>
+          <div class="progress-day" id="tue" onclick="showDayDetail('tuesday')">
+            T
+            <span>Extra</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">QUICK STATS</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value">295g</div>
+          <div class="stat-label">Daily Protein</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">177oz</div>
+          <div class="stat-label">Daily Water</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">8.5hr</div>
+          <div class="stat-label">Sleep Target</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">20g</div>
+          <div class="stat-label">Daily Creatine</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">AUTO-ADJUST RULES</h2>
+      <div class="warning-box">
+        <h3>CHECK DAILY</h3>
+        <ul>
+          <li><strong>Sleep < 8.5hr:</strong> Drop intensity 15%, add 20-30min nap</li>
+          <li><strong>Stress 5/5:</strong> Full recovery day</li>
+          <li><strong>New pain:</strong> Switch to isometric holds 30-45s</li>
+          <li><strong>Weight swing > 5lb:</strong> Add fluids + carbs + sodium</li>
+          <li><strong>Feel slow:</strong> Cut volume 20%, keep bar speed high</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Training Tab -->
+  <div class="tab-content" id="training">
+    <div class="card">
+      <h2 class="card-title">WEEK MAP - SATURDAY GAMES</h2>
+      
+      <!-- Wednesday - Game-3 -->
+      <div class="day-schedule">
+        <div class="day-header">
+          <div class="day-title">WEDNESDAY - GAME-3</div>
+          <div class="day-type">Heavy Neural</div>
+        </div>
+        
+        <div class="info-box">
+          <h3>PRACTICE</h3>
+          <ul>
+            <li>Pre 30min: Activation breathwork 6-in/2-hold/6-out × 8-12</li>
+            <li>VLV Daily Vault work</li>
+            <li>Post: VLV OL Drills 15min - Anchor & re-anchor, Redirect & mirror</li>
+            <li>8-10min mobility focus</li>
+          </ul>
+        </div>
+        
+        <div class="info-box">
+          <h3>WEIGHT ROOM (35-40 MIN)</h3>
+          <div class="exercise-item">
+            <span class="exercise-name">Power Clean from Blocks</span>
+            <span class="exercise-details">5×2 @ 70-80%</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Back Squat</span>
+            <span class="exercise-details">4×3 @ RPE 7-8</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">DB Bench</span>
+            <span class="exercise-details">3×6-8 @ RPE 7</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Pull-up or Lat Pull</span>
+            <span class="exercise-details">3×6-8</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Nordic Eccentric</span>
+            <span class="exercise-details">3×4</span>
+          </div>
+        </div>
+        
+        <div class="info-box">
+          <h3>EXTRA WORK (10-15 MIN) - D + A</h3>
+          <ul>
+            <li><strong>D Power:</strong> Med ball slam 4×5, Box jump 4×3, KB swing 3×15</li>
+            <li><strong>A Posterior:</strong> SL RDL 2×12/side, Band pull-through 2×25</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Thursday - Game-2 -->
+      <div class="day-schedule">
+        <div class="day-header">
+          <div class="day-title">THURSDAY - GAME-2</div>
+          <div class="day-type">Speed</div>
+        </div>
+        
+        <div class="info-box">
+          <h3>PRACTICE</h3>
+          <ul>
+            <li>Pre: Activation breathwork + Daily Vault</li>
+            <li>Post: OL Drills 15min - Redirect & mirror, Run-block footwork</li>
+            <li>Mobility 8-10min</li>
+          </ul>
+        </div>
+        
+        <div class="info-box">
+          <h3>TEAM LIFT DAY</h3>
+          <p style="color: var(--gray); margin-bottom: 10px;">Follow coach plan. Keep intent fast. RPE ≤7</p>
+        </div>
+        
+        <div class="info-box">
+          <h3>EXTRA WORK (10-15 MIN) - B + C</h3>
+          <ul>
+            <li><strong>B Core:</strong> Pallof 3×12/side, Suitcase carry 3×40yd/side</li>
+            <li><strong>C Upper Armor:</strong> Face pull 3×25, DB shoulder complex 3×8</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Friday - Game-1 -->
+      <div class="day-schedule">
+        <div class="day-header">
+          <div class="day-title">FRIDAY - GAME-1</div>
+          <div class="day-type">Activation Only</div>
+        </div>
+        
+        <div class="info-box">
+          <h3>PRACTICE</h3>
+          <ul>
+            <li>Pre: Box breathing 4-4-4-4 × 5min + Daily Vault</li>
+            <li>Post: Light mobility 10-12min, no jumps</li>
+          </ul>
+        </div>
+        
+        <div class="info-box">
+          <h3>TEAM LIFT DAY</h3>
+          <p style="color: var(--gray);">Activation only if mandatory: bar speed, RPE 6, lots of rest</p>
+          <p style="color: var(--yellow);">No extra work today</p>
+        </div>
+      </div>
+      
+      <!-- Saturday - Game Day -->
+      <div class="day-schedule">
+        <div class="day-header">
+          <div class="day-title">SATURDAY - GAME DAY</div>
+          <div class="day-type" style="background: var(--green);">Performance</div>
+        </div>
+        
+        <div class="success-box">
+          <h3>LOCKER ROOM</h3>
+          <ul>
+            <li>Guided visualization 5-7min</li>
+            <li>Activation breathwork 6-in/2-hold/6-out × 6-8</li>
+            <li>Dynamic warm-up with team</li>
+          </ul>
+        </div>
+        
+        <div class="info-box">
+          <h3>FUEL TIMING</h3>
+          <ul>
+            <li><strong>3hr pre:</strong> White pasta + marinara, 6-8oz chicken, bread, sports drink</li>
+            <li><strong>1hr pre:</strong> 20g whey + banana or chews</li>
+            <li><strong>Halftime:</strong> Catalyte + Amino Complex 1 scoop + easy carbs</li>
+            <li><strong>Post game:</strong> 40g protein + carbs within 30min</li>
+          </ul>
+        </div>
+        
+        <div class="info-box">
+          <h3>OPTIONAL PERFORMANCE</h3>
+          <ul>
+            <li><strong>Caffeine:</strong> 150-200mg coffee 60min pre (if you use it)</li>
+            <li><strong>Nitrates:</strong> 2 cups beet juice 2-3hr pre</li>
+            <li><strong>Creatine:</strong> 5g AM + 25g 3hr pre</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Sunday - Recovery -->
+      <div class="day-schedule">
+        <div class="day-header">
+          <div class="day-title">SUNDAY - GAME+1</div>
+          <div class="day-type">Recovery</div>
+        </div>
+        
+        <div class="info-box">
+          <h3>PRACTICE</h3>
+          <ul>
+            <li>Restorative breathwork: 4-in/6-out nasal × 10min</li>
+            <li>20-30min easy mobility walk or pool</li>
+          </ul>
+        </div>
+        
+        <div class="info-box">
+          <h3>OPTIONAL BLOOD-FLOW (30 MIN)</h3>
+          <div class="exercise-item">
+            <span class="exercise-name">Bike</span>
+            <span class="exercise-details">8-10min easy</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Split-squat ISO</span>
+            <span class="exercise-details">3×30-45s/side</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Push-up ISO</span>
+            <span class="exercise-details">3×30s</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Row ISO Hold</span>
+            <span class="exercise-details">3×30s</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Sled March Light</span>
+            <span class="exercise-details">5×20yd</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Monday - Reload -->
+      <div class="day-schedule">
+        <div class="day-header">
+          <div class="day-title">MONDAY - GAME+2</div>
+          <div class="day-type">Reload</div>
+        </div>
+        
+        <div class="info-box">
+          <h3>PRACTICE</h3>
+          <ul>
+            <li>Pre: Daily Vault + activation breathwork</li>
+            <li>Post: OL Drills 15min - Anchor & re-anchor, Run-block footwork</li>
+            <li>Mobility 8-10min</li>
+          </ul>
+        </div>
+        
+        <div class="info-box">
+          <h3>WEIGHT ROOM (30-35 MIN)</h3>
+          <div class="exercise-item">
+            <span class="exercise-name">Trap-bar Jump or Clean Pull</span>
+            <span class="exercise-details">4×3 light, fast</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Front Squat</span>
+            <span class="exercise-details">3×4 @ RPE 7</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">DB Incline</span>
+            <span class="exercise-details">3×6-8</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Chest-supported Row</span>
+            <span class="exercise-details">3×8</span>
+          </div>
+          <div class="exercise-item">
+            <span class="exercise-name">Copenhagen Side Plank</span>
+            <span class="exercise-details">2×20-30s/side</span>
+          </div>
+        </div>
+        
+        <div class="info-box">
+          <h3>EXTRA WORK (10-15 MIN) - A + C</h3>
+          <ul>
+            <li><strong>A Posterior:</strong> Nordic ecc 3×5, SL RDL 2×12/side</li>
+            <li><strong>C Upper Armor:</strong> Triceps + biceps 3×20, Neck harness 2×20</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Tuesday - Extra -->
+      <div class="day-schedule">
+        <div class="day-header">
+          <div class="day-title">TUESDAY - EXTRA DAY</div>
+          <div class="day-type">Accessories</div>
+        </div>
+        
+        <div class="info-box">
+          <h3>PRACTICE</h3>
+          <ul>
+            <li>Pre: Daily Vault</li>
+            <li>Post: OL Drills 15min - pick 2 based on feel</li>
+          </ul>
+        </div>
+        
+        <div class="info-box">
+          <h3>TEAM LIFT DAY</h3>
+          <p style="color: var(--gray);">Follow coach plan. Keep RPE ≤7 if heavy tomorrow</p>
+        </div>
+        
+        <div class="info-box">
+          <h3>EXTRA WORK (10-15 MIN)</h3>
+          <p style="color: var(--yellow); margin-bottom: 10px;">Pick biggest need. If unsure, do B Core block</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">EXTRA WORK MENUS</h2>
+      
+      <div class="info-box">
+        <h3>A - POSTERIOR CHAIN</h3>
+        <ul>
+          <li>Reverse Hyper 3×20 (or back extension 3×15)</li>
+          <li>Nordic ecc 3×5</li>
+          <li>SL RDL 2×12/side</li>
+          <li>Band pull-through 2×25</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>B - CORE</h3>
+        <ul>
+          <li>Pallof 3×12/side</li>
+          <li>Suitcase carry 3×40yd/side</li>
+          <li>Ab wheel 3×8-12</li>
+          <li>Hanging knee raise 2×15</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>C - UPPER ARMOR</h3>
+        <ul>
+          <li>Face pull 3×25</li>
+          <li>DB shoulder complex 3×8</li>
+          <li>Triceps + biceps 3×20</li>
+          <li>Neck harness 2×20</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>D - POWER</h3>
+        <ul>
+          <li>Med ball slam 4×5</li>
+          <li>Box jump 4×3</li>
+          <li>KB swing 3×15</li>
+          <li>+1 extra power move if time</li>
+        </ul>
+      </div>
+      
+      <div class="warning-box">
+        <h3>ROTATION RULE</h3>
+        <ul>
+          <li><strong>Game-3 (Wed):</strong> D + A</li>
+          <li><strong>Game-2 (Thu):</strong> B + C</li>
+          <li><strong>Game+2 (Mon):</strong> A + C</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Nutrition Tab -->
+  <div class="tab-content" id="nutrition">
+    <div class="card">
+      <h2 class="card-title">DAILY TARGETS</h2>
+      <div class="nutrition-tracker">
+        <div class="macro-bar">
+          <div class="macro-label">
+            <span>PROTEIN</span>
+            <span style="color: var(--yellow);">295g target</span>
+          </div>
+          <div class="macro-progress">
+            <div class="macro-fill" style="width: 0%;" id="proteinBar"></div>
+          </div>
+        </div>
+        
+        <div class="macro-bar">
+          <div class="macro-label">
+            <span>WATER</span>
+            <span style="color: var(--yellow);">177oz target</span>
+          </div>
+          <div class="macro-progress">
+            <div class="macro-fill" style="width: 0%;" id="waterBar"></div>
+          </div>
+        </div>
+        
+        <div class="macro-bar">
+          <div class="macro-label">
+            <span>CALORIES</span>
+            <span style="color: var(--yellow);">~4000 target</span>
+          </div>
+          <div class="macro-progress">
+            <div class="macro-fill" style="width: 0%;" id="calorieBar"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-20">
+        <button class="btn" onclick="openModal('nutrition-log')">LOG MEAL</button>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">GAME-3 WEDNESDAY (HIGH CARB)</h2>
+      
+      <div class="meal-card">
+        <div class="meal-time">BREAKFAST 7:00</div>
+        <div class="meal-content">5 eggs + 2 cups hash browns + OJ 12oz</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">SNACK 10:00</div>
+        <div class="meal-content">Greek yogurt 2 cups + honey + banana</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">LUNCH 12:30</div>
+        <div class="meal-content">Rice bowl: 2 cups rice + 8oz chicken thighs + salsa + cheese</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">PRE-PRACTICE 2:30</div>
+        <div class="meal-content">PB&J or Uncrustable + whey 30-40g in milk</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">POST-PRACTICE 5:45</div>
+        <div class="meal-content">40g whey + 1 fruit + pretzels</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">DINNER 7:00</div>
+        <div class="meal-content">10oz 80/20 beef, 2 cups pasta, marinara, salad</div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">GAME-2 THURSDAY (HIGH→MED CARB)</h2>
+      
+      <div class="meal-card">
+        <div class="meal-time">BREAKFAST</div>
+        <div class="meal-content">Omelet, potatoes, toast + jam, fruit</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">SNACK</div>
+        <div class="meal-content">Chocolate milk + banana</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">LUNCH</div>
+        <div class="meal-content">Burrito bowl with extra rice and 8-10oz meat</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">PRE-PRACTICE</div>
+        <div class="meal-content">Whey in milk + pretzels</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">DINNER</div>
+        <div class="meal-content">Stir-fry rice/noodles, 8-10oz chicken/shrimp, veggies</div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">GAME-1 FRIDAY (MED CARB, LOWER FIBER)</h2>
+      
+      <div class="meal-card">
+        <div class="meal-time">BREAKFAST</div>
+        <div class="meal-content">Eggs, white toast + butter + jam, fruit</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">SNACK</div>
+        <div class="meal-content">Greek yogurt + honey</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">LUNCH</div>
+        <div class="meal-content">White rice, 6-8oz chicken, small salad, fruit</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">SNACK</div>
+        <div class="meal-content">Whey + 1-2 rice krispies treats</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">DINNER</div>
+        <div class="meal-content">White pasta, 6-8oz lean meat, light sauce, cooked veggies</div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">EASY SNACKS</h2>
+      <div class="info-box">
+        <ul>
+          <li>PB&J</li>
+          <li>Greek yogurt</li>
+          <li>Jerky</li>
+          <li>Chocolate milk</li>
+          <li>Banana + PB</li>
+          <li>Whey in milk</li>
+          <li>Cheese sticks</li>
+          <li>Eggs</li>
+          <li>Rice cakes + honey</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Mobility Tab -->
+  <div class="tab-content" id="mobility">
+    <div class="card">
+      <h2 class="card-title">DAILY MOBILITY (12-15 MIN)</h2>
+      
+      <div class="info-box">
+        <h3>ANKLES</h3>
+        <div class="exercise-item">
+          <span class="exercise-name">Banded ankle rocker</span>
+          <span class="exercise-details">2×1min/side</span>
+        </div>
+        <div class="exercise-item">
+          <span class="exercise-name">Tib raises</span>
+          <span class="exercise-details">2×20</span>
+        </div>
+        <div class="exercise-item">
+          <span class="exercise-name">Calf foam roll</span>
+          <span class="exercise-details">2×45s each</span>
+        </div>
+      </div>
+      
+      <div class="info-box">
+        <h3>SHOULDER ER</h3>
+        <div class="exercise-item">
+          <span class="exercise-name">Banded bully</span>
+          <span class="exercise-details">2×45s/side</span>
+        </div>
+        <div class="exercise-item">
+          <span class="exercise-name">Sleeper stretch gentle</span>
+          <span class="exercise-details">2×30s/side</span>
+        </div>
+        <div class="exercise-item">
+          <span class="exercise-name">T-spine on peanut/roller</span>
+          <span class="exercise-details">2×45s</span>
+        </div>
+      </div>
+      
+      <div class="info-box">
+        <h3>LOW BACK</h3>
+        <div class="exercise-item">
+          <span class="exercise-name">Hip hinge drill vs wall</span>
+          <span class="exercise-details">2×10</span>
+        </div>
+        <div class="exercise-item">
+          <span class="exercise-name">Dead bug</span>
+          <span class="exercise-details">2×8/side</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">BULLETPROOFING BLOCKS (15 MIN)</h2>
+      <p style="color: var(--gray); margin-bottom: 15px;">Pick 1 daily based on needs</p>
+      
+      <div class="info-box">
+        <h3>ANKLES</h3>
+        <ul>
+          <li>Isometric calf raise holds 3×30-45s</li>
+          <li>Slant board dorsiflexion pulses 2×20</li>
+          <li>Banded ankles 2×20</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>LOW BACK (McGILL BIG 3)</h3>
+        <ul>
+          <li>Curl-up 3×10</li>
+          <li>Side plank 3×20-30s/side</li>
+          <li>Bird dog 3×6/side with 5s holds</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>HIPS</h3>
+        <ul>
+          <li>Split-squat iso mid-range 3×30s/side</li>
+          <li>Glute bridge 3×12 with 2s hold</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">RECOVERY PROTOCOLS</h2>
+      
+      <div class="success-box">
+        <h3>SLEEP OPTIMIZATION</h3>
+        <ul>
+          <li>Target: 8.5+ hours</li>
+          <li>Room temp: 65-68°F</li>
+          <li>Dark, cool room</li>
+          <li>Phone away 1hr before</li>
+          <li>Magnesium 30min before bed</li>
+          <li>10min soft tissue work</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>BREATHWORK PROTOCOLS</h3>
+        <ul>
+          <li><strong>Activation:</strong> 6-in/2-hold/6-out × 8-12</li>
+          <li><strong>Box Breathing:</strong> 4-4-4-4 × 5-7min</li>
+          <li><strong>Recovery:</strong> 4-in/6-out nasal × 10min</li>
+          <li><strong>Down-shift:</strong> Physiological sighs 2min</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Supplements Tab -->
+  <div class="tab-content" id="supplements">
+    <div class="card">
+      <h2 class="card-title">THORNE SUPPLEMENT PROTOCOL</h2>
+      
+      <div class="success-box">
+        <h3>DAILY ANCHORS</h3>
+        <ul>
+          <li><strong>Creatine:</strong> 10g AM + 10g PM</li>
+          <li><strong>D-5000:</strong> 1 cap with breakfast</li>
+          <li><strong>Super EPA:</strong> 2-3 caps with meals</li>
+          <li><strong>Amino Complex:</strong> 1 scoop post-practice or halftime</li>
+          <li><strong>Beta Alanine-SR:</strong> 2 tabs AM + 2 tabs PM</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>AROUND TRAINING</h3>
+        <ul>
+          <li><strong>Catalyte:</strong> 1 scoop 30min pre + 1 scoop post</li>
+          <li><strong>Curcumin Phytosome:</strong> 4 caps with dinner</li>
+          <li><strong>Magnesium Bisglycinate:</strong> 1 scoop 30min before bed</li>
+        </ul>
+      </div>
+      
+      <div class="warning-box">
+        <h3>GAME DAY SPECIAL</h3>
+        <ul>
+          <li><strong>Creatine:</strong> 5g AM + 25g 3hr pre-kick</li>
+          <li><strong>Catalyte:</strong> During warm-up + halftime</li>
+          <li><strong>Amino Complex:</strong> 1 scoop at halftime</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>SODIUM + ELECTROLYTES</h3>
+        <ul>
+          <li>Salt meals: ~½ tsp at breakfast, lunch, dinner</li>
+          <li>Add extra ¼-½ tsp on hard days</li>
+          <li>If cramping: Extra Catalyte scoop during practice</li>
+          <li>Weigh pre/post: Every 1lb lost = 20-24oz over 2-3hr</li>
+        </ul>
+      </div>
+      
+      <div class="info-box">
+        <h3>GAME DAY ONLY</h3>
+        <ul>
+          <li><strong>Caffeine (if used):</strong> 150-200mg coffee 60min pre</li>
+          <li><strong>Nitrates:</strong> 2 cups beet juice or arugula salad 2-3hr pre</li>
+          <li>No new supplements on game day</li>
+          <li>Stop caffeine 8hr before bed</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="card">
+      <h2 class="card-title">SUPPLEMENT TIMING SCHEDULE</h2>
+      
+      <div class="meal-card">
+        <div class="meal-time">MORNING (WITH BREAKFAST)</div>
+        <div class="meal-content">
+          • Creatine 10g<br>
+          • D-5000 1 cap<br>
+          • Super EPA 2 caps<br>
+          • Beta Alanine-SR 2 tabs
+        </div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">PRE-PRACTICE (30 MIN)</div>
+        <div class="meal-content">• Catalyte 1 scoop in 24oz water</div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">POST-PRACTICE</div>
+        <div class="meal-content">
+          • Amino Complex 1 scoop<br>
+          • Catalyte 1 scoop
+        </div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">DINNER</div>
+        <div class="meal-content">
+          • Super EPA 1 cap<br>
+          • Curcumin Phytosome 4 caps
+        </div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">EVENING</div>
+        <div class="meal-content">
+          • Creatine 10g<br>
+          • Beta Alanine-SR 2 tabs
+        </div>
+      </div>
+      
+      <div class="meal-card">
+        <div class="meal-time">BEFORE BED (30 MIN)</div>
+        <div class="meal-content">• Magnesium Bisglycinate 1 scoop</div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <div class="nav-container">
+    <div class="nav-item active" onclick="showTab('dashboard')">
+      <div class="nav-icon">📊</div>
+      <div class="nav-label">Dashboard</div>
+    </div>
+    <div class="nav-item" onclick="showTab('training')">
+      <div class="nav-icon">💪</div>
+      <div class="nav-label">Training</div>
+    </div>
+    <div class="nav-item" onclick="showTab('nutrition')">
+      <div class="nav-icon">🍖</div>
+      <div class="nav-label">Nutrition</div>
+    </div>
+    <div class="nav-item" onclick="showTab('mobility')">
+      <div class="nav-icon">🤸</div>
+      <div class="nav-label">Mobility</div>
+    </div>
+    <div class="nav-item" onclick="showTab('supplements')">
+      <div class="nav-icon">💊</div>
+      <div class="nav-label">Supps</div>
+    </div>
+  </div>
+</nav>
+
+<!-- Timer Modal -->
+<div class="modal" id="timer-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">REST TIMER</h2>
+      <button class="modal-close" onclick="closeModal('timer')">×</button>
+    </div>
+    
+    <div class="timer-container">
+      <div class="timer-display" id="timer">00:00</div>
+      <div class="timer-controls">
+        <button class="timer-btn" onclick="startTimer()">START</button>
+        <button class="timer-btn stop" onclick="stopTimer()">STOP</button>
+        <button class="timer-btn" onclick="resetTimer()">RESET</button>
+      </div>
+      <div class="timer-presets">
+        <button class="preset-btn" onclick="setTimer(30)">30s</button>
+        <button class="preset-btn" onclick="setTimer(45)">45s</button>
+        <button class="preset-btn" onclick="setTimer(60)">60s</button>
+        <button class="preset-btn" onclick="setTimer(90)">90s</button>
+        <button class="preset-btn" onclick="setTimer(120)">2min</button>
+        <button class="preset-btn" onclick="setTimer(180)">3min</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Breathing Modal -->
+<div class="modal" id="breathing-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">BREATHING GUIDE</h2>
+      <button class="modal-close" onclick="closeModal('breathing')">×</button>
+    </div>
+    
+    <div class="breathing-guide">
+      <div class="breath-circle" id="breathCircle">
+        <div class="breath-text" id="breathText">TAP TO START</div>
+      </div>
+      <div class="timer-controls">
+        <button class="timer-btn" onclick="startBreathing('activation')">ACTIVATION<br><small>6-2-6</small></button>
+        <button class="timer-btn" onclick="startBreathing('box')">BOX<br><small>4-4-4-4</small></button>
+        <button class="timer-btn" onclick="startBreathing('recovery')">RECOVERY<br><small>4-6</small></button>
+        <button class="timer-btn stop" onclick="stopBreathing()">STOP</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Nutrition Log Modal -->
+<div class="modal" id="nutrition-log-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">LOG NUTRITION</h2>
+      <button class="modal-close" onclick="closeModal('nutrition-log')">×</button>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Meal Type</label>
+      <select class="form-input" id="mealType">
+        <option value="breakfast">Breakfast</option>
+        <option value="snack1">Snack 1</option>
+        <option value="lunch">Lunch</option>
+        <option value="preworkout">Pre-Practice</option>
+        <option value="postworkout">Post-Practice</option>
+        <option value="dinner">Dinner</option>
+        <option value="snack2">Evening Snack</option>
+      </select>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Protein (g)</label>
+      <input type="number" class="form-input" id="proteinInput" placeholder="0">
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Water (oz)</label>
+      <input type="number" class="form-input" id="waterInput" placeholder="0">
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Notes</label>
+      <input type="text" class="form-input" id="mealNotes" placeholder="What did you eat?">
+    </div>
+    
+    <button class="btn" onclick="logNutrition()">LOG MEAL</button>
+  </div>
+</div>
+
+<!-- Day Detail Modal -->
+<div class="modal" id="day-detail-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title" id="dayDetailTitle">DAY DETAILS</h2>
+      <button class="modal-close" onclick="closeModal('day-detail')">×</button>
+    </div>
+    <div id="dayDetailContent"></div>
+  </div>
+</div>
+
+<script>
+// App State
+let appState = {
+  currentDay: '',
+  timerInterval: null,
+  timerSeconds: 0,
+  breathingInterval: null,
+  breathingPhase: '',
+  nutritionLog: {
+    protein: 0,
+    water: 0,
+    calories: 0,
+    meals: []
+  },
+  weekProgress: {
+    wed: false,
+    thu: false,
+    fri: false,
+    sat: false,
+    sun: false,
+    mon: false,
+    tue: false
+  }
+};
+
+// Initialize App
+document.addEventListener('DOMContentLoaded', function() {
+  updateCurrentDay();
+  loadStoredData();
+  updateDashboard();
+  setInterval(updateTime, 1000);
+});
+
+// Update Current Day
+function updateCurrentDay() {
+  const days = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const today = new Date().getDay();
+  
+  appState.currentDay = days[today];
+  
+  // Highlight current day in progress tracker
+  days.forEach(day => {
+    const dayEl = document.getElementById(day);
+    if (dayEl) {
+      dayEl.classList.remove('active');
+    }
+  });
+  
+  const currentDayEl = document.getElementById(appState.currentDay);
+  if (currentDayEl) {
+    currentDayEl.classList.add('active');
+  }
+  
+  // Update today's schedule
+  updateTodaySchedule(dayNames[today]);
+}
+
+// Update Today's Schedule
+function updateTodaySchedule(dayName) {
+  const schedules = {
+    'Wednesday': {
+      type: 'HEAVY NEURAL',
+      focus: 'Game-3',
+      practice: 'Activation breathwork → Daily Vault → OL Drills',
+      workout: 'Power Clean 5×2, Back Squat 4×3, DB Bench 3×6-8',
+      extra: 'D Power + A Posterior Chain',
+      nutrition: 'HIGH CARBS - 2 cups rice at lunch, pasta at dinner'
+    },
+    'Thursday': {
+      type: 'SPEED DAY',
+      focus: 'Game-2',
+      practice: 'Activation → Team Lift → OL Drills',
+      workout: 'Team Lift - Keep intent fast, RPE ≤7',
+      extra: 'B Core + C Upper Armor',
+      nutrition: 'HIGH→MED CARBS - Burrito bowl, stir-fry'
+    },
+    'Friday': {
+      type: 'ACTIVATION',
+      focus: 'Game-1',
+      practice: 'Box breathing → Light mobility only',
+      workout: 'Team Lift if mandatory - Activation only',
+      extra: 'No extra work today',
+      nutrition: 'MEDIUM CARBS, LOWER FIBER - White rice, lean meat'
+    },
+    'Saturday': {
+      type: 'GAME DAY',
+      focus: 'PERFORMANCE',
+      practice: 'Visualization → Activation breathwork → Dynamic warm-up',
+      workout: 'GAME TIME',
+      extra: '3hr pre: pasta + chicken, 1hr pre: whey + banana',
+      nutrition: 'TIMED FUEL - Creatine 25g 3hr pre, Catalyte halftime'
+    },
+    'Sunday': {
+      type: 'RECOVERY',
+      focus: 'Game+1',
+      practice: 'Restorative breathwork → Easy walk/pool',
+      workout: 'Optional blood-flow work only',
+      extra: 'Focus on recovery',
+      nutrition: 'MEDIUM CARBS - Easy digestion focus'
+    },
+    'Monday': {
+      type: 'RELOAD',
+      focus: 'Game+2',
+      practice: 'Daily Vault → OL Drills',
+      workout: 'Trap-bar jump 4×3, Front squat 3×4, DB incline 3×6-8',
+      extra: 'A Posterior + C Upper Armor',
+      nutrition: 'MEDIUM-HIGH CARBS - Add extra rice/potatoes'
+    },
+    'Tuesday': {
+      type: 'ACCESSORIES',
+      focus: 'Extra Day',
+      practice: 'Daily Vault → Team Lift',
+      workout: 'Team Lift - Keep RPE ≤7',
+      extra: 'Pick biggest need or B Core',
+      nutrition: 'MEDIUM CARBS - Steady protein at 295g'
+    }
+  };
+  
+  const todaySchedule = schedules[dayName] || schedules['Wednesday'];
+  
+  const scheduleHTML = `
+    <div class="info-box">
+      <h3>${todaySchedule.type} - ${todaySchedule.focus}</h3>
+      <ul>
+        <li><strong>Practice:</strong> ${todaySchedule.practice}</li>
+        <li><strong>Workout:</strong> ${todaySchedule.workout}</li>
+        <li><strong>Extra Work:</strong> ${todaySchedule.extra}</li>
+        <li><strong>Nutrition:</strong> ${todaySchedule.nutrition}</li>
+      </ul>
+    </div>
+    <div class="stats-grid mt-20">
+      <div class="stat-box">
+        <div class="stat-value" id="currentTime">--:--</div>
+        <div class="stat-label">Current Time</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">${dayName.toUpperCase()}</div>
+        <div class="stat-label">Today</div>
+      </div>
+    </div>
+  `;
+  
+  const todayEl = document.getElementById('todaySchedule');
+  if (todayEl) {
+    todayEl.innerHTML = scheduleHTML;
+  }
+}
+
+// Update Time
+function updateTime() {
+  const now = new Date();
+  const hours = now.getHours();
+  const minutes = now.getMinutes().toString().padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  const displayHours = hours % 12 || 12;
+  
+  const timeEl = document.getElementById('currentTime');
+  if (timeEl) {
+    timeEl.textContent = `${displayHours}:${minutes} ${ampm}`;
+  }
+}
+
+// Navigation
+function showTab(tabId) {
+  // Hide all tabs
+  document.querySelectorAll('.tab-content').forEach(tab => {
+    tab.classList.remove('active');
+  });
+  
+  // Show selected tab
+  const selectedTab = document.getElementById(tabId);
+  if (selectedTab) {
+    selectedTab.classList.add('active');
+  }
+  
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach(nav => {
+    nav.classList.remove('active');
+  });
+  
+  event.currentTarget.classList.add('active');
+}
+
+// Timer Functions
+let timerInterval;
+let timerSeconds = 0;
+
+function startTimer() {
+  if (timerInterval) return;
+  
+  timerInterval = setInterval(() => {
+    timerSeconds++;
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function resetTimer() {
+  stopTimer();
+  timerSeconds = 0;
+  updateTimerDisplay();
+}
+
+function setTimer(seconds) {
+  timerSeconds = seconds;
+  updateTimerDisplay();
+  startTimer();
+}
+
+function updateTimerDisplay() {
+  const minutes = Math.floor(timerSeconds / 60);
+  const seconds = timerSeconds % 60;
+  const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  
+  const timerEl = document.getElementById('timer');
+  if (timerEl) {
+    timerEl.textContent = display;
+    
+    // Add pulse effect at certain times
+    if (timerSeconds === 0) {
+      timerEl.style.color = 'var(--yellow)';
+    } else if (timerSeconds <= 10) {
+      timerEl.style.color = 'var(--red)';
+    } else {
+      timerEl.style.color = 'var(--yellow)';
+    }
+  }
+}
+
+// Breathing Functions
+let breathingInterval;
+let breathingPhase = 'stopped';
+
+function startBreathing(type) {
+  stopBreathing();
+  
+  const circle = document.getElementById('breathCircle');
+  const text = document.getElementById('breathText');
+  
+  const protocols = {
+    activation: { inhale: 6, hold: 2, exhale: 6 },
+    box: { inhale: 4, hold1: 4, exhale: 4, hold2: 4 },
+    recovery: { inhale: 4, exhale: 6 }
+  };
+  
+  const protocol = protocols[type];
+  let phase = 'inhale';
+  let count = 0;
+  
+  breathingInterval = setInterval(() => {
+    if (type === 'activation') {
+      if (phase === 'inhale' && count < protocol.inhale) {
+        circle.classList.add('inhale');
+        text.textContent = 'INHALE';
+        count++;
+      } else if (phase === 'inhale' && count >= protocol.inhale) {
+        phase = 'hold';
+        count = 0;
+      } else if (phase === 'hold' && count < protocol.hold) {
+        text.textContent = 'HOLD';
+        count++;
+      } else if (phase === 'hold' && count >= protocol.hold) {
+        phase = 'exhale';
+        count = 0;
+      } else if (phase === 'exhale' && count < protocol.exhale) {
+        circle.classList.remove('inhale');
+        text.textContent = 'EXHALE';
+        count++;
+      } else if (phase === 'exhale' && count >= protocol.exhale) {
+        phase = 'inhale';
+        count = 0;
+      }
+    }
+    // Similar logic for box and recovery protocols
+  }, 1000);
+}
+
+function stopBreathing() {
+  clearInterval(breathingInterval);
+  breathingInterval = null;
+  
+  const circle = document.getElementById('breathCircle');
+  const text = document.getElementById('breathText');
+  
+  if (circle) circle.classList.remove('inhale');
+  if (text) text.textContent = 'TAP TO START';
+}
+
+// Modal Functions
+function openModal(type) {
+  const modal = document.getElementById(`${type}-modal`);
+  if (modal) {
+    modal.classList.add('active');
+  }
+}
+
+function closeModal(type) {
+  const modal = document.getElementById(`${type}-modal`);
+  if (modal) {
+    modal.classList.remove('active');
+  }
+  
+  // Stop any running timers/breathing
+  if (type === 'timer') {
+    stopTimer();
+  } else if (type === 'breathing') {
+    stopBreathing();
+  }
+}
+
+// Nutrition Tracking
+function logNutrition() {
+  const protein = parseFloat(document.getElementById('proteinInput').value) || 0;
+  const water = parseFloat(document.getElementById('waterInput').value) || 0;
+  const mealType = document.getElementById('mealType').value;
+  const notes = document.getElementById('mealNotes').value;
+  
+  appState.nutritionLog.protein += protein;
+  appState.nutritionLog.water += water;
+  
+  appState.nutritionLog.meals.push({
+    time: new Date().toLocaleTimeString(),
+    type: mealType,
+    protein: protein,
+    water: water,
+    notes: notes
+  });
+  
+  updateNutritionBars();
+  saveData();
+  closeModal('nutrition-log');
+  
+  // Reset form
+  document.getElementById('proteinInput').value = '';
+  document.getElementById('waterInput').value = '';
+  document.getElementById('mealNotes').value = '';
+}
+
+function updateNutritionBars() {
+  const proteinBar = document.getElementById('proteinBar');
+  const waterBar = document.getElementById('waterBar');
+  
+  if (proteinBar) {
+    const proteinPercent = Math.min((appState.nutritionLog.protein / 295) * 100, 100);
+    proteinBar.style.width = `${proteinPercent}%`;
+  }
+  
+  if (waterBar) {
+    const waterPercent = Math.min((appState.nutritionLog.water / 177) * 100, 100);
+    waterBar.style.width = `${waterPercent}%`;
+  }
+}
+
+// Day Details
+function showDayDetail(day) {
+  const dayDetails = {
+    wednesday: {
+      title: 'WEDNESDAY - GAME-3 HEAVY NEURAL',
+      content: `
+        <div class="info-box">
+          <h3>FOCUS: Maximum Neural Drive</h3>
+          <ul>
+            <li>Sharp bar speed on cleans</li>
+            <li>Full rest between sets</li>
+            <li>Stop at RPE 8 max</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>KEY LIFTS</h3>
+          <ul>
+            <li>Power Clean 5×2 @ 70-80%</li>
+            <li>Back Squat 4×3 @ RPE 7-8</li>
+            <li>DB Bench 3×6-8 @ RPE 7</li>
+          </ul>
+        </div>
+        <div class="warning-box">
+          <h3>REMEMBER</h3>
+          <ul>
+            <li>Tempo 3-1-1 on last squat rep</li>
+            <li>Extra work: D Power + A Posterior</li>
+            <li>High carbs today</li>
+          </ul>
+        </div>
+      `
+    },
+    thursday: {
+      title: 'THURSDAY - GAME-2 SPEED',
+      content: `
+        <div class="info-box">
+          <h3>FOCUS: Bar Speed & Power</h3>
+          <ul>
+            <li>Team lift day - follow coach</li>
+            <li>Keep intent fast</li>
+            <li>RPE ≤7 on everything</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>EXTRA WORK: B + C</h3>
+          <ul>
+            <li>Core: Pallof, Suitcase carry</li>
+            <li>Upper: Face pulls, Shoulder complex</li>
+          </ul>
+        </div>
+      `
+    },
+    friday: {
+      title: 'FRIDAY - GAME-1 ACTIVATION',
+      content: `
+        <div class="success-box">
+          <h3>FOCUS: Stay Fresh</h3>
+          <ul>
+            <li>Box breathing 4-4-4-4</li>
+            <li>Light mobility only</li>
+            <li>NO heavy lifting</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>NUTRITION</h3>
+          <ul>
+            <li>Medium carbs</li>
+            <li>Lower fiber at dinner</li>
+            <li>Stop heavy fiber 12hr before kick</li>
+          </ul>
+        </div>
+      `
+    },
+    saturday: {
+      title: 'SATURDAY - GAME DAY',
+      content: `
+        <div class="success-box">
+          <h3>GAME DAY PROTOCOL</h3>
+          <ul>
+            <li>Visualization 5-7min</li>
+            <li>Activation breathwork</li>
+            <li>Dynamic warm-up</li>
+          </ul>
+        </div>
+        <div class="warning-box">
+          <h3>FUEL TIMING</h3>
+          <ul>
+            <li>3hr pre: Complex carbs + 30g protein</li>
+            <li>1hr pre: 20g whey + simple carbs</li>
+            <li>Halftime: Catalyte + Amino Complex</li>
+            <li>Post: 40g protein within 30min</li>
+          </ul>
+        </div>
+      `
+    },
+    sunday: {
+      title: 'SUNDAY - GAME+1 RECOVERY',
+      content: `
+        <div class="info-box">
+          <h3>FOCUS: Active Recovery</h3>
+          <ul>
+            <li>Restorative breathwork 10min</li>
+            <li>Easy walk or pool 20-30min</li>
+            <li>Optional blood-flow work only</li>
+          </ul>
+        </div>
+      `
+    },
+    monday: {
+      title: 'MONDAY - GAME+2 RELOAD',
+      content: `
+        <div class="info-box">
+          <h3>FOCUS: Reload & Prepare</h3>
+          <ul>
+            <li>Trap-bar jumps 4×3 light</li>
+            <li>Front squat 3×4 @ RPE 7</li>
+            <li>Extra: A Posterior + C Upper</li>
+          </ul>
+        </div>
+      `
+    },
+    tuesday: {
+      title: 'TUESDAY - EXTRA DAY',
+      content: `
+        <div class="info-box">
+          <h3>FOCUS: Accessories</h3>
+          <ul>
+            <li>Team lift - RPE ≤7</li>
+            <li>Pick biggest need for extra work</li>
+            <li>Default to B Core if unsure</li>
+          </ul>
+        </div>
+      `
+    }
+  };
+  
+  const detail = dayDetails[day];
+  if (detail) {
+    document.getElementById('dayDetailTitle').textContent = detail.title;
+    document.getElementById('dayDetailContent').innerHTML = detail.content;
+    openModal('day-detail');
+  }
+}
+
+// Data Persistence (using sessionStorage for this demo)
+function saveData() {
+  const data = {
+    nutritionLog: appState.nutritionLog,
+    weekProgress: appState.weekProgress
+  };
+  sessionStorage.setItem('dominicAppData', JSON.stringify(data));
+}
+
+function loadStoredData() {
+  const stored = sessionStorage.getItem('dominicAppData');
+  if (stored) {
+    const data = JSON.parse(stored);
+    appState.nutritionLog = data.nutritionLog || appState.nutritionLog;
+    appState.weekProgress = data.weekProgress || appState.weekProgress;
+    updateNutritionBars();
+  }
+}
+
+// Update Dashboard
+function updateDashboard() {
+  updateNutritionBars();
+  
+  // Mark completed days
+  Object.keys(appState.weekProgress).forEach(day => {
+    if (appState.weekProgress[day]) {
+      const dayEl = document.getElementById(day);
+      if (dayEl) {
+        dayEl.classList.add('completed');
+      }
+    }
+  });
+}
+
+// Utility Functions
+function vibrate(duration = 50) {
+  if (navigator.vibrate) {
+    navigator.vibrate(duration);
+  }
+}
+
+// Add touch feedback
+document.querySelectorAll('button, .nav-item, .preset-btn').forEach(el => {
+  el.addEventListener('touchstart', () => vibrate(20));
+});
+
+// Prevent zoom on double tap
+document.addEventListener('touchstart', function(e) {
+  if (e.touches.length > 1) {
+    e.preventDefault();
+  }
+});
+
+// Service Worker for offline capability (optional)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    // Register service worker for offline functionality
+    // navigator.serviceWorker.register('/sw.js');
+  });
+}
+</script>
+
+</body>
+</html>
